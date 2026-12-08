@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fantasy Football To-Do List</title>
+</head>
+<body>
+    <h1>Fantasy Football To-Do List</h1>
+    <p>{{ task_count }} task(s) left before this weeks games</p>
+    <table border="1">
+        <tr>
+            <th>Task</th>
+            <th>Email</th>
+            <th>Priority</th>
+            <th>Delete</th>
+        </tr>
+        {% for item in todo_list %}
+        <tr>
+            <td>{{ item['task'] }}</td>
+            <td>{{ item['email'] }}</td>
+            <td>{{ item['priority'] }}</td>
+            <td>
+                <form action="/delete" method="post">
+                <input type="hidden" name="index" value=" {{ loop.index0 }}">
+                <input type="submit" value ="Delete">
+               </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/clear"  method="post">
+        <input type="submit" value="Clear">
+    </form>
+
+        <h2>Add a new task</h2>
+
+    <form action= "/submit" method="post">
+        <p>Task: <input  type="text" name="task" placeholder="Pick up a kicker off waivers"></p>
+        <p>Email: <input type="text" name="email"></p>
+        <p>Priority:
+            <select name= "priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </p>
+        <input type="submit" value="Add To Do Item">
+    </form>
+</body>
+</html>
